@@ -1,0 +1,32 @@
+{
+  "_method": "BIRD — Boundary-Integral Radial Decoder. Phase 4 candidate; explicit boundary integral with PDE-inspired log-radial positional encoding, surface-only encoder for psi(s), per-field unnormalised kernel K_f, and linear readout. No volume-side parametric layers.",
+  "evaluateonly": false,
+  "scoringonly": false,
+  "simulator_config": {
+    "simulator_type": "custom",
+    "simulator_file": "bird_simulator",
+    "name": "BIRD",
+    "model": "BirdSimulator"
+  },
+  "simulator_extra_parameters": {
+    "name": "bird",
+    "device": "cuda",
+    "hidden_enc": 256,
+    "hidden_kernel": 48,
+    "d": 16,
+    "num_enc_layers": 3,
+    "num_kernel_layers": 3,
+    "k_neighbors": 8,
+    "batch_size": 1,
+    "subsampling": 32000,
+    "nb_epochs": 600,
+    "lr": 0.001,
+    "chunk_size": 4096,
+    "eval_chunk_size": 2048,
+    "topk_surface": 96,
+    "use_bf16": true,
+    "log_every": 25,
+    "eval_every": 50
+  },
+  "training_config": {}
+}

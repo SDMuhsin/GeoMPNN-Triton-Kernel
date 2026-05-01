@@ -1,0 +1,36 @@
+{
+  "_method": "ARC — Anchored-Radial Coordinate decoder. Phase 4 candidate 4; SURFACE-FIRST design. Surface-only k-NN GNN encoder + 1 transformer layer produces ψ(s) per surface node; surface pressure read DIRECTLY from a per-surface-node MLP (Y_p_s = MLP(ψ(s))) — NOT from any volume computation. Volume fields predicted via cross-attention from each volume query to K=16 nearest surface anchors, then per-field MLP heads. Sane init throughout (no zero-init bug). Targets ~2.7M params (within 3.9M cap), addressing failure_report_1 lessons 1 and 2.",
+  "evaluateonly": false,
+  "scoringonly": false,
+  "simulator_config": {
+    "simulator_type": "custom",
+    "simulator_file": "arc_simulator",
+    "name": "ARC",
+    "model": "ArcSimulator"
+  },
+  "simulator_extra_parameters": {
+    "name": "arc",
+    "device": "cuda",
+    "hidden": 256,
+    "hidden_readout": 128,
+    "n_surf_layers": 4,
+    "n_surf_tf_layers": 1,
+    "n_heads": 4,
+    "n_cross_layers": 1,
+    "ffn_ratio": 2,
+    "k_surf": 8,
+    "K_query": 16,
+    "batch_size": 1,
+    "subsampling": 32000,
+    "nb_epochs": 600,
+    "lr": 0.001,
+    "use_bf16": true,
+    "grad_clip": 1.0,
+    "log_every": 25,
+    "eval_every": 50,
+    "eval_chunk_size": 16384,
+    "abort_factor": 1.5,
+    "abort_window": 50
+  },
+  "training_config": {}
+}

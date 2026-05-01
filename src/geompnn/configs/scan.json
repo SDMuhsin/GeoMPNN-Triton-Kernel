@@ -1,0 +1,34 @@
+{
+  "_method": "SCAN — Streamline-Convective Anisotropic Network. Phase 4 candidate 3; per-node convective propagation direction d_v predicted from local features + freestream, fixed k-NN graph oriented by d_v (soft sigmoid gate), L=4 layers of gather-only directional message passing, per-field 2-layer MLP readouts with sane init (no zero-init bug). HARM lesson applied: avoid zero-init on multi-layer head's last linear.",
+  "evaluateonly": false,
+  "scoringonly": false,
+  "simulator_config": {
+    "simulator_type": "custom",
+    "simulator_file": "scan_simulator",
+    "name": "SCAN",
+    "model": "ScanSimulator"
+  },
+  "simulator_extra_parameters": {
+    "name": "scan",
+    "device": "cuda",
+    "hidden": 192,
+    "hidden_readout": 128,
+    "hidden_dir": 64,
+    "n_layers": 4,
+    "n_msg_layers": 2,
+    "n_upd_layers": 2,
+    "k": 8,
+    "alpha": 4.0,
+    "batch_size": 1,
+    "subsampling": 32000,
+    "nb_epochs": 600,
+    "lr": 0.001,
+    "use_bf16": true,
+    "grad_clip": 1.0,
+    "log_every": 25,
+    "eval_every": 50,
+    "abort_factor": 1.5,
+    "abort_window": 50
+  },
+  "training_config": {}
+}

@@ -1,0 +1,36 @@
+{
+  "_comment": "PERCEIVER-PNN — partitioned latent-set cross-attention. Run-2 candidate.",
+  "evaluateonly": false,
+  "scoringonly": false,
+  "simulator_config": {
+    "simulator_type": "custom",
+    "simulator_file": "perceiver_pnn_simulator",
+    "name": "perceiver_pnn",
+    "model": "PerceiverPnnSimulator",
+    "scaler_type": "None"
+  },
+  "simulator_extra_parameters": {
+    "hidden": 256,
+    "n_heads": 4,
+    "ffn_ratio": 2,
+    "m_b": 128,
+    "m_v": 128,
+    "n_self_partitioned": 2,
+    "n_self_full": 1,
+    "n_decoder_heads": 4,
+    "head_hidden": 128,
+    "encode_subsample_v": 16384,
+    "batch_size": 1,
+    "subsampling": 32000,
+    "nb_epochs": 600,
+    "lr": 0.001,
+    "use_bf16": true,
+    "grad_clip": 1.0,
+    "eval_every": 50,
+    "log_every": 25,
+    "eval_chunk_size": 16384,
+    "abort_factor": 1.5,
+    "abort_window": 50
+  },
+  "training_config": {}
+}

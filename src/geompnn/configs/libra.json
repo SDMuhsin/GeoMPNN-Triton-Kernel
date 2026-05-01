@@ -1,0 +1,38 @@
+{
+  "_method": "LIBRA — Log-targeted Imbalanced-Balanced Reweighted ARC. Phase 4 candidate 5 (final slot). Inherits ARC's surface-first cross-attention architecture (no model code change). Two distinct mechanisms added at the loss/output level (contract permits changing loss + output head structure): (i) log-pressure target transformation — predict log(p − p_min + ε), exponentiate at LIPS-output time; (ii) surface-pressure loss reweighting — multiply MSE for surface-pressure targets by lambda_surf_p (default 20) to compensate the 3 percent gradient share that under-supervised ARC's surface pathway.",
+  "evaluateonly": false,
+  "scoringonly": false,
+  "simulator_config": {
+    "simulator_type": "custom",
+    "simulator_file": "libra_simulator",
+    "name": "LIBRA",
+    "model": "LibraSimulator"
+  },
+  "simulator_extra_parameters": {
+    "name": "libra",
+    "device": "cuda",
+    "hidden": 256,
+    "hidden_readout": 128,
+    "n_surf_layers": 4,
+    "n_surf_tf_layers": 1,
+    "n_heads": 4,
+    "n_cross_layers": 1,
+    "ffn_ratio": 2,
+    "k_surf": 8,
+    "K_query": 16,
+    "p_offset_eps": 1.0,
+    "lambda_surf_p": 20.0,
+    "batch_size": 1,
+    "subsampling": 32000,
+    "nb_epochs": 600,
+    "lr": 0.001,
+    "use_bf16": true,
+    "grad_clip": 1.0,
+    "log_every": 25,
+    "eval_every": 50,
+    "eval_chunk_size": 16384,
+    "abort_factor": 1.5,
+    "abort_window": 50
+  },
+  "training_config": {}
+}
